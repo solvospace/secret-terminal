@@ -16,6 +16,10 @@ export default class DatabaseService {
         this.query = drizzle(this.pool, { schema });
     }
 
+    get relationalQuery() {
+        return this.query.query;
+    }
+
     async onModuleInit() {
         await this.pool.query("SELECT 1");
         console.log("Database connected!");
