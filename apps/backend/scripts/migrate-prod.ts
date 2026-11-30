@@ -1,35 +1,23 @@
-import { spawnSync } from "node:child_process";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { migrate } from "drizzle-orm/node-postgres/migrator";
+import { Pool } from "pg";
+import "@/load-env.js";
 
-const configs = ["./drizzle.config.ts"];
+async function runProductionMigration() {
+    const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
-try {
-    for (const config of configs) {
-        console.log(`\nDeploying migrations for: ${config}`);
+    try {
+        console.log(`\nDeploying production migrations...`);
 
-        const result = spawnSync("pnpm", ["exec", "drizzle-kit", "migrate", `--config=${config}`], {
-            encoding: "utf-8",
-            stdio: ["inherit", "pipe", "pipe"],
-        });
+        const db = drizzle(pool);
+        await migrate(db, { migrationsFolder: "./src/database/migrations" });
 
-        if (result.error) {
-            throw result.error;
-        }
-
-        if (result.stdout) {
-            process.stdout.write(result.stdout);
-        }
-
-        if (result.stderr) {
-            process.stderr.write(result.stderr);
-        }
-
-        if (result.status !== 0) {
-            throw new Error(`Migration failed with exit code ${result.status ?? "unknown"}`);
-        }
+        console.log(`\n✅ Production migrations deployed successfully.`);
+    } catch (err) {
+        console.error(`\nProduction migration failed:`, err);
+    } finally {
+        await pool.end();
     }
-
-    console.log("\n✅ Production migrations deployed successfully.");
-} catch (error) {
-    console.error("\nProduction migration failed:", error);
-    process.exitCode = 1;
 }
+
+await runProductionMigration();
