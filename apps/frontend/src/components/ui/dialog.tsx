@@ -1,11 +1,10 @@
 "use client";
 
-import * as React from "react";
-import { XIcon } from "lucide-react";
-import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
-
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
+import { XIcon } from "lucide-react";
+import * as React from "react";
 
 function Dialog({
     disableCloseOnOutsideClick = false,
@@ -82,6 +81,16 @@ function DialogContent({
     size?: string;
     dialogLevel?: number;
 }) {
+    const sizeClasses: Record<string, string> = {
+        "2xs": "max-w-2xs",
+        xs: "max-w-xs",
+        sm: "max-w-lg",
+        md: "max-w-4xl",
+        lg: "max-w-6xl",
+    };
+
+    const maxWidthClass = sizeClasses[size] ?? "";
+
     return (
         <DialogPortal data-slot="dialog-portal">
             <DialogOverlay dialogLevel={dialogLevel} />
@@ -97,10 +106,7 @@ function DialogContent({
                     z-[200] grid w-[calc(100%-2rem)] max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%]
                     rounded-[var(--border-radius)] shadow-lg duration-200 outline-none
                     max-h-[var(--dialog-body-height)] bg-[var(--main-bg-color)]
-                    ${size === "sm" && "max-w-lg"}
-                    ${size === "md" && "max-w-4xl"}
-                    ${size === "lg" && "max-w-6xl"}
-                    `,
+                    ${maxWidthClass}`,
                     className,
                 )}
                 {...props}

@@ -1,8 +1,16 @@
-import Image from "next/image";
-import useWatchlistDialog from "@/hooks/use-watchlist-dialog";
+import CoinDetailsDialog from "../coin-details/coin-details-dialog";
 import WatchlistFormDialog from "./watchlist-form-dialog";
 import CoinSearchDialog from "@/components/features/coin-search/coin-search-dialog";
-import CoinDetailsDialog from "../coin-details/coin-details-dialog";
+import useWatchlistDialog from "@/hooks/use-watchlist-dialog";
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import {
+    ContextMenu,
+    ContextMenuContent,
+    ContextMenuGroup,
+    ContextMenuItem,
+    ContextMenuTrigger,
+} from "@/components/ui/context-menu";
 import {
     Dialog,
     DialogHeader,
@@ -12,23 +20,15 @@ import {
     DialogContent,
     DialogFooter,
 } from "@/components/ui/dialog";
-import { DialogProps } from "@/interfaces/global.interface";
-import { Button } from "@/components/ui/button";
-import { CirclePlus } from "lucide-react";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
-import {
-    ContextMenu,
-    ContextMenuContent,
-    ContextMenuGroup,
-    ContextMenuItem,
-    ContextMenuTrigger,
-} from "@/components/ui/context-menu";
-import { WatchlistCoin } from "@/interfaces/watchlist.interface";
-import { FaCaretDown, FaCaretUp } from "react-icons/fa";
-import { formatValueIntoCommaSeparated, roundOffNumber } from "@secret-terminal/services/utils.service";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { coinSymbolImageSize } from "@/constants/app.constants";
+import { DialogProps } from "@/interfaces/global.interface";
+import { WatchlistCoin } from "@/interfaces/watchlist.interface";
+import { formatValueIntoCommaSeparated, roundOffNumber } from "@secret-terminal/services/utils.service";
+import { CirclePlus } from "lucide-react";
+import { FaCaretDown, FaCaretUp } from "react-icons/fa";
 
 type Bindings = DialogProps;
 
@@ -262,10 +262,6 @@ function WatchlistCoinList(props: any) {
         watchlists,
         fetchingWatchlistCoins,
         watchlistCoins,
-        showCoinSearchDialog,
-        setShowCoinSearchDialog,
-        activeWatchlist,
-        onCoinSearchDialogClose,
         fetchingMarketData,
         watchlistCoinContextMenuList,
         onContextMenuItemClicked,
@@ -427,7 +423,10 @@ function DeleteDialog(props: any) {
                 if (!showDeleteDialog) onDeleteDialogClose();
             }}
         >
-            <DialogContent dialogLevel={2}>
+            <DialogContent
+                dialogLevel={2}
+                size="xs"
+            >
                 <DialogHeader disableCloseButton={deletingItem}>
                     <DialogTitle>
                         {deleteDialogType.current === "watchlist" && "Delete Watchlist"}
