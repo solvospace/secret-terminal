@@ -210,8 +210,8 @@ function Watchlists(props: any) {
                                     <TabsTrigger
                                         className="h-[25px]"
                                         value={watchlist.name}
-                                        onClick={(event) => {
-                                            onWatchlistClick(event, watchlist);
+                                        onClick={() => {
+                                            onWatchlistClick(watchlist);
                                         }}
                                     >
                                         {watchlist.name}
@@ -374,11 +374,10 @@ function WatchlistCoinList(props: any) {
                                                                 <ContextMenuItem
                                                                     variant={`${contextMenuItem.name === "Delete" ? "destructive" : "default"}`}
                                                                     key={contextMenuItem.id}
-                                                                    onClick={(event) => {
+                                                                    onClick={() => {
                                                                         onContextMenuItemClicked(
                                                                             watchlistCoin,
                                                                             contextMenuItem,
-                                                                            event,
                                                                             "watchlistCoin",
                                                                         );
                                                                     }}

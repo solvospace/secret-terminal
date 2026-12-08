@@ -1,32 +1,33 @@
-'use client';
+"use client";
 
-import { useForm } from "@tanstack/react-form";
-import { Dispatch, RefObject, SetStateAction, useEffect, useRef, useState } from "react";
+import { Watchlist } from "@/interfaces/watchlist.interface";
 import { watchlistSchema } from "@/schemas/watchlist.schema";
 import { addWatchlist, updateWatchlist } from "@/services/watchlist.service";
-import { Watchlist } from "@/interfaces/watchlist.interface";
+import { useForm } from "@tanstack/react-form";
+import { Dispatch, SetStateAction, useEffect, useRef, useState } from "react";
 
 type Bindings = {
-    showDialog: boolean,
-    setShowDialog: Dispatch<SetStateAction<boolean>>,
-    watchlist: Record<string, string> | null
-}
+    showDialog: boolean;
+    setShowDialog: Dispatch<SetStateAction<boolean>>;
+    watchlist: Record<string, string> | null;
+    onDialogClose(): void;
+};
 
 export default function useWatchlistForm(bindings: Bindings) {
-    const { showDialog, setShowDialog, watchlist } = bindings;
+    const { showDialog, setShowDialog, watchlist, onDialogClose } = bindings;
     const [submittingData, setSubmittingData] = useState<boolean>(false);
     const formData = useRef<Watchlist>(null);
     const inputWatchlistNameRef = useRef<HTMLInputElement>(null);
 
     const watchlistForm = useForm({
         defaultValues: {
-            name: '',
-            description: ''
+            name: "",
+            description: "",
         },
 
         validators: {
             onChange: watchlistSchema as any,
-            onMount: watchlistSchema as any
+            onMount: watchlistSchema as any,
         },
 
         onSubmit: async ({ value }: { value: Watchlist }) => {
@@ -39,7 +40,7 @@ export default function useWatchlistForm(bindings: Bindings) {
             } else {
                 createWatchlist();
             }
-        }
+        },
     });
 
     useEffect(() => {
@@ -49,7 +50,7 @@ export default function useWatchlistForm(bindings: Bindings) {
 
         return () => {
             clearTimeout(focusHandler);
-        }
+        };
     }, [inputWatchlistNameRef]);
 
     useEffect(() => {
@@ -59,10 +60,10 @@ export default function useWatchlistForm(bindings: Bindings) {
         watchlistForm.mount();
 
         if (watchlist?.id) {
-            watchlistForm.setFieldValue('name', watchlist.name);
-            watchlistForm.setFieldValue('description', watchlist.description ? watchlist.description : '');
+            watchlistForm.setFieldValue("name", watchlist.name);
+            watchlistForm.setFieldValue("description", watchlist.description ? watchlist.description : "");
         }
-    }, [showDialog])
+    }, [showDialog]);
 
     async function createWatchlist() {
         try {
@@ -70,40 +71,46 @@ export default function useWatchlistForm(bindings: Bindings) {
 
             const serverWatchlist: any = {
                 name: formData.current?.name,
-                description: formData.current?.description
-            }
+                description: formData.current?.description,
+            };
 
             const response = await addWatchlist(serverWatchlist);
 
             if (response.data.data.id) {
+                onDialogClose();
                 setShowDialog(false);
             }
         } catch (error) {
-
+            console.error(error);
         } finally {
             setSubmittingData(false);
         }
     }
 
     async function updateWatchlistEntry() {
-        if (!watchlist || !watchlist.id) { throw new Error('watchlistId is required!!!'); }
+        if (!watchlist || !watchlist.id) {
+            throw new Error("watchlistId is required!!!");
+        }
 
         try {
             setSubmittingData(true);
 
             const serverWatchlist: any = {
                 name: formData.current?.name,
-                description: formData.current?.description
-            }
+                description: formData.current?.description,
+            };
 
             const updatedEntry = await updateWatchlist(watchlist.id, serverWatchlist);
-            if (updatedEntry.id) setShowDialog(false);
+            if (updatedEntry.id) {
+                onDialogClose();
+                setShowDialog(false);
+            }
         } catch (error) {
-
+            console.error(error);
         } finally {
             setSubmittingData(false);
         }
     }
 
-    return { watchlistForm, submittingData, inputWatchlistNameRef }
+    return { watchlistForm, submittingData, inputWatchlistNameRef };
 }

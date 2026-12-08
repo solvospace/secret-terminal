@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { retrieveWatchlists, deleteWatchlist } from "@/services/watchlist.service";
-import { retrieveWatchlistCoinsByWatchlistId, deleteWatchlistCoin } from "@/services/watchlist-coin.service";
-import { retrieveCoinList } from "@/services/coin.service";
-import { Watchlist } from "@/interfaces/watchlist.interface";
 import { DialogProps } from "@/interfaces/global.interface";
+import { Watchlist } from "@/interfaces/watchlist.interface";
+import { retrieveCoinList } from "@/services/coin.service";
+import { handleError } from "@/services/error.service";
+import { retrieveWatchlistCoinsByWatchlistId, deleteWatchlistCoin } from "@/services/watchlist-coin.service";
+import { retrieveWatchlists, deleteWatchlist } from "@/services/watchlist.service";
 import { StCoin } from "@secret-terminal/types/coin-list.types";
+import { useState, useEffect, useRef } from "react";
 
 const watchlistContextMenuList = ["Edit", "View Details", "Delete"].map((name) => {
     return { id: crypto.randomUUID(), name };
@@ -19,7 +20,7 @@ const watchlistCoinContextMenuList = ["View Details", "Delete"].map((name) => {
 type Bindings = DialogProps;
 
 export default function useWatchlistDialog(bindings: Bindings) {
-    const { showDialog, setShowDialog } = bindings;
+    const { showDialog } = bindings;
     const [fetchingWatchlists, setFetchingWatchlists] = useState<boolean>(true);
     const [fetchingWatchlistCoins, setFetchingWatchlistCoins] = useState<boolean>(false);
     const [watchlists, setWatchlists] = useState<Watchlist[]>([]);
@@ -63,7 +64,7 @@ export default function useWatchlistDialog(bindings: Bindings) {
         fetchWatchlists();
     }
 
-    function onWatchlistClick(event: React.MouseEvent<HTMLButtonElement>, watchlist: Record<string, string>) {
+    function onWatchlistClick(watchlist: Record<string, string>) {
         setActiveWatchlist(watchlist);
     }
 
@@ -81,7 +82,6 @@ export default function useWatchlistDialog(bindings: Bindings) {
             } else if (response.data.data.length > 0) {
                 setActiveWatchlist(response.data.data[0]);
             }
-        } catch (error) {
         } finally {
             setFetchingWatchlists(false);
         }
@@ -94,7 +94,6 @@ export default function useWatchlistDialog(bindings: Bindings) {
             setFetchingWatchlistCoins(true);
             const response = await retrieveWatchlistCoinsByWatchlistId({ watchlistId: activeWatchlist?.id });
             setWatchlistCoins(response.data.data);
-        } catch (error) {
         } finally {
             setFetchingWatchlistCoins(false);
         }
@@ -122,7 +121,6 @@ export default function useWatchlistDialog(bindings: Bindings) {
                 watchlistCoin.marketData = foundMarketData;
                 return watchlistCoin;
             });
-        } catch (error) {
         } finally {
             setFetchingMarketData(false);
         }
@@ -131,7 +129,6 @@ export default function useWatchlistDialog(bindings: Bindings) {
     function onContextMenuItemClicked(
         item: Record<string, string>,
         contextMenuItem: Record<string, string>,
-        event: Event,
         context: string,
     ) {
         setRightClickedItem(item);
@@ -180,24 +177,24 @@ export default function useWatchlistDialog(bindings: Bindings) {
         try {
             setDeletingItem(true);
 
-            let response;
-
             switch (deleteDialogType.current) {
                 case "watchlist":
                     {
-                        response = await deleteWatchlist(rightClickedItem.id);
+                        await deleteWatchlist(rightClickedItem.id);
                     }
                     break;
 
                 case "watchlistCoin":
                     {
-                        response = await deleteWatchlistCoin(rightClickedItem.id);
+                        await deleteWatchlistCoin(rightClickedItem.id);
                     }
                     break;
             }
 
-            if (response.status === 200) setShowDeleteDialog(false);
+            onDeleteDialogClose();
+            setShowDeleteDialog(false);
         } catch (error) {
+            handleError(error);
         } finally {
             setDeletingItem(false);
         }

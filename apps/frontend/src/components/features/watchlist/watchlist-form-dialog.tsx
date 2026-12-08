@@ -1,10 +1,10 @@
-import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogContent } from "@/components/ui/dialog";
+import useWatchlistForm from "@/hooks/use-watchlist-form";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogContent } from "@/components/ui/dialog";
 import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
 import { Spinner } from "@/components/ui/spinner";
-import useWatchlistForm from "@/hooks/use-watchlist-form";
-import { DialogProps } from "@/interfaces/global.interface";
 import { Textarea } from "@/components/ui/textarea";
+import { DialogProps } from "@/interfaces/global.interface";
 
 type Bindings = {
     onDialogClose(): void;
@@ -18,14 +18,19 @@ export default function WatchlistFormDialog(bindings: Bindings) {
         showDialog,
         setShowDialog,
         watchlist,
+        onDialogClose,
     });
 
     return (
         <Dialog
             open={showDialog}
-            onOpenChange={(showDialog) => {
+            onOpenChange={(showDialog, event) => {
+                event.event.stopPropagation();
+                event.event.preventDefault();
+                if (!showDialog) {
+                    onDialogClose();
+                }
                 setShowDialog(showDialog);
-                if (!showDialog) onDialogClose();
             }}
         >
             <DialogContent dialogLevel={dialogLevel}>
@@ -43,8 +48,6 @@ export default function WatchlistFormDialog(bindings: Bindings) {
                             event.stopPropagation();
                             watchlistForm.handleSubmit();
                         }}
-                        onChange={(event) => {}}
-                        onBlur={(event) => {}}
                     >
                         <div className="form-group">
                             <watchlistForm.Field
