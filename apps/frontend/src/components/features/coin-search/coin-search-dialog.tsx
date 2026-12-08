@@ -1,9 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import useCoinSearchDialog from "@/hooks/use-coin-search-dialog";
-import { coinSymbolImageSize } from "@/constants/app.constants";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import Image from "next/image";
 import {
     Dialog,
     DialogHeader,
@@ -12,15 +10,15 @@ import {
     DialogBody,
     DialogContent,
     DialogFooter,
-    DialogOverlay,
 } from "@/components/ui/dialog";
-import { CirclePlus, Search, X } from "lucide-react";
-import { Spinner } from "@/components/ui/spinner";
-import { Dispatch, SetStateAction } from "react";
-import { formatValueIntoCommaSeparated, roundOffNumber } from "@secret-terminal/services/utils.service";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Skeleton } from "@/components/ui/skeleton";
-import { FaCaretUp, FaCaretDown } from "react-icons/fa";
+import { Spinner } from "@/components/ui/spinner";
+import { coinSymbolImageSize } from "@/constants/app.constants";
 import { DialogProps } from "@/interfaces/global.interface";
+import { formatValueIntoCommaSeparated, roundOffNumber } from "@secret-terminal/services/utils.service";
+import { CirclePlus, Search, X } from "lucide-react";
+import { FaCaretUp, FaCaretDown } from "react-icons/fa";
 
 type Bindings = {
     context?: string;
@@ -114,7 +112,7 @@ function CoinSearchDialog(bindings: Bindings) {
 
                                 <table className="cnv-borderless-table coin-search-table">
                                     <tbody>
-                                        {coins.map((coin, index) => {
+                                        {coins.map((coin) => {
                                             return (
                                                 <tr
                                                     tabIndex={0}
@@ -156,10 +154,14 @@ function CoinSearchDialog(bindings: Bindings) {
                                                         ) : (
                                                             coin.marketData && (
                                                                 <div className="mr-[2px]">
-                                                                    {formatValueIntoCommaSeparated(
-                                                                        coin.marketData.currentPrice,
-                                                                        5,
-                                                                        true,
+                                                                    {coin.marketData?.currentPrice ? (
+                                                                        formatValueIntoCommaSeparated(
+                                                                            coin.marketData.currentPrice,
+                                                                            5,
+                                                                            true,
+                                                                        )
+                                                                    ) : (
+                                                                        <div className="no-value-text">No data</div>
                                                                     )}
                                                                 </div>
                                                             )
@@ -169,7 +171,7 @@ function CoinSearchDialog(bindings: Bindings) {
                                                     <td className="text-right">
                                                         {fetchingCoinsMarketData === true ? (
                                                             <Skeleton className="h-[21px] w-[60px] float-right" />
-                                                        ) : coin.marketData?.priceChangePercent["1hr"] ? (
+                                                        ) : coin.marketData?.priceChangePercent?.["1hr"] ? (
                                                             <span
                                                                 className={`flex items-center justify-end ${coin.marketData.priceChangePercent["1hr"] > 0 ? "success-text" : "danger-text"}`}
                                                             >
