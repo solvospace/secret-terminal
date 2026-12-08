@@ -225,13 +225,8 @@ function Watchlists(props: any) {
                                                 <ContextMenuItem
                                                     variant={`${contextMenuItem.name === "Delete" ? "destructive" : "default"}`}
                                                     key={contextMenuItem.id}
-                                                    onClick={(event) =>
-                                                        onContextMenuItemClicked(
-                                                            watchlist,
-                                                            contextMenuItem,
-                                                            event,
-                                                            "watchlist",
-                                                        )
+                                                    onClick={() =>
+                                                        onContextMenuItemClicked(watchlist, contextMenuItem, "watchlist")
                                                     }
                                                     disabled={
                                                         activeWatchlist.id === watchlist.id &&
