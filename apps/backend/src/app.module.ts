@@ -21,10 +21,13 @@ import { ConfigModule } from "@nestjs/config";
 import { APP_GUARD, RouterModule } from "@nestjs/core";
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
 
+const environment = process.env.NODE_ENV || "development";
+
 @Module({
     imports: [
         ConfigModule.forRoot({
             isGlobal: true,
+            envFilePath: [`.env.${environment}`, ".env"],
         }),
         ThrottlerModule.forRoot({
             throttlers: [
