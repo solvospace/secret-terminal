@@ -1,4 +1,5 @@
 import DatabaseService from "@/database/database.service.js";
+import { WatchlistCoin, WatchlistCoinsQueryParams } from "../watchlist.types.js";
 import { watchlistCoinsTable } from "@/database/schema/index.js";
 import { BadRequestException, HttpStatus, Injectable, UnprocessableEntityException } from "@nestjs/common";
 import { and, eq, desc } from "drizzle-orm";
@@ -7,7 +8,7 @@ import { and, eq, desc } from "drizzle-orm";
 export default class CoinsService {
     constructor(private readonly db: DatabaseService) {}
 
-    async addWatchlistCoin(requestBody: any) {
+    async addWatchlistCoin(requestBody: WatchlistCoin) {
         const [foundWatchlistCoin] = await this.db.query
             .select()
             .from(watchlistCoinsTable)
@@ -52,7 +53,7 @@ export default class CoinsService {
         };
     }
 
-    async retrieveWatchlistCoins(params: Record<string, string | null | undefined>) {
+    async retrieveWatchlistCoins(params: WatchlistCoinsQueryParams) {
         if (!params.watchlistId) {
             throw new BadRequestException("watchlist is required!.");
         }

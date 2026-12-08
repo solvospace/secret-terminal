@@ -1,4 +1,5 @@
 import DatabaseService from "@/database/database.service.js";
+import { Watchlist } from "./watchlist.types.js";
 import { watchlistsTable } from "@/database/schema/index.js";
 import { Injectable, HttpStatus, BadRequestException, UnprocessableEntityException } from "@nestjs/common";
 import { and, eq, desc } from "drizzle-orm";
@@ -7,7 +8,7 @@ import { and, eq, desc } from "drizzle-orm";
 export default class WatchlistService {
     constructor(private readonly db: DatabaseService) {}
 
-    async addWatchlist(body: Record<string, string>, userId: string) {
+    async addWatchlist(body: Watchlist, userId: string) {
         if (!body.name) {
             throw new BadRequestException("Name is required.");
         }
@@ -38,7 +39,7 @@ export default class WatchlistService {
         };
     }
 
-    async updateWatchlist(watchlistId: string, body: Record<string, string>) {
+    async updateWatchlist(watchlistId: string, body: Watchlist) {
         if (!watchlistId) {
             throw new BadRequestException("Watchlist ID is required.");
         }

@@ -2,6 +2,7 @@ import WatchlistService from "./watchlist.service.js";
 import { RenewToken } from "@/common/guards/renew-token.guard.js";
 import { TokenVerification } from "@/common/guards/token-verification.guard.js";
 import { Body, Controller, Delete, Get, Param, Patch, Post, Req, UseGuards } from "@nestjs/common";
+import type { Watchlist } from "./watchlist.types.js";
 import type { AppRequest } from "@/common/types/app-request.type.js";
 
 @Controller()
@@ -10,12 +11,12 @@ export default class WatchlistController {
     constructor(private readonly watchlistService: WatchlistService) {}
 
     @Post()
-    async addWatchlist(@Req() request: AppRequest, @Body() body: Record<string, string>) {
+    async addWatchlist(@Req() request: AppRequest, @Body() body: Watchlist) {
         return await this.watchlistService.addWatchlist(body, request.userId);
     }
 
     @Patch(":id")
-    async updateWatchlist(@Param("id") watchlistId: string, @Body() body: Record<string, string>) {
+    async updateWatchlist(@Param("id") watchlistId: string, @Body() body: Watchlist) {
         return await this.watchlistService.updateWatchlist(watchlistId, body);
     }
 
