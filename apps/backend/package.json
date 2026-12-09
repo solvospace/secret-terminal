@@ -4,7 +4,7 @@
     "type": "module",
     "scripts": {
         "build": "nest build",
-        "dev": "nest start --debug=9230 --watch",
+        "dev": "NODE_OPTIONS='--trace-warnings --trace-uncaught' nest start --watch --debug 127.0.0.1:9230",
         "start": "nest start",
         "start:dev": "nest start --watch",
         "start:debug": "nest start --debug=9230 --watch",

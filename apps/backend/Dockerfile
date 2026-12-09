@@ -20,6 +20,7 @@ RUN pnpm install --offline --frozen-lockfile
 RUN pnpm --dir apps/backend run build
 
 ENV NODE_ENV=production
+ENV NODE_OPTIONS="--trace-warnings --trace-uncaught"
 
 EXPOSE 5000
 
