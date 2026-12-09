@@ -12,7 +12,8 @@
         },
         "build": {
             "dependsOn": ["^build"],
-            "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "dist/**"]
+            "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "dist/**"],
+            "env": ["NODE_ENV"]
         },
         "start": {
             "cache": false,
