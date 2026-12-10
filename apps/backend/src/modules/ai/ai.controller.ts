@@ -11,7 +11,7 @@ export default class AiController {
         if (!prompt) throw new BadRequestException("Prompt is required.");
 
         const { text } = await generateText({
-            model: model ?? "openai/gpt-5",
+            model: model ?? process.env.AI_MODEL,
             prompt,
         });
 
