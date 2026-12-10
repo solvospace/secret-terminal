@@ -2,6 +2,7 @@
 
 import { Watchlist } from "@/interfaces/watchlist.interface";
 import { watchlistSchema } from "@/schemas/watchlist.schema";
+import { handleError } from "@/services/error.service";
 import { addWatchlist, updateWatchlist } from "@/services/watchlist.service";
 import { useForm } from "@tanstack/react-form";
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from "react";
@@ -81,7 +82,7 @@ export default function useWatchlistForm(bindings: Bindings) {
                 setShowDialog(false);
             }
         } catch (error) {
-            console.error(error);
+            console.error(handleError(error));
         } finally {
             setSubmittingData(false);
         }
@@ -100,13 +101,13 @@ export default function useWatchlistForm(bindings: Bindings) {
                 description: formData.current?.description,
             };
 
-            const updatedEntry = await updateWatchlist(watchlist.id, serverWatchlist);
-            if (updatedEntry.id) {
+            const response = await updateWatchlist(watchlist.id, serverWatchlist);
+            if (response.data.data.id) {
                 onDialogClose();
                 setShowDialog(false);
             }
         } catch (error) {
-            console.error(error);
+            console.error(handleError(error));
         } finally {
             setSubmittingData(false);
         }
