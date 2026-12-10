@@ -1,12 +1,19 @@
 import { isAxiosError } from "axios";
 
 function handleError(error: unknown) {
-    let message;
-    if (error instanceof Error) message = error.message;
-    if (isAxiosError(error)) message = error.response?.data.message;
-    if (error) message = JSON.stringify(error);
+    if (error instanceof Error) {
+        return error.message;
+    }
 
-    return message;
+    if (isAxiosError(error)) {
+        return error.response?.data?.message ?? error.message ?? "Something went wrong!!";
+    }
+
+    if (typeof error === "string") {
+        return error;
+    }
+
+    return "Something went wrong";
 }
 
 export { handleError };

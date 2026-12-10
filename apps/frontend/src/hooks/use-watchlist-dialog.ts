@@ -194,7 +194,7 @@ export default function useWatchlistDialog(bindings: Bindings) {
             onDeleteDialogClose();
             setShowDeleteDialog(false);
         } catch (error) {
-            handleError(error);
+            console.error(handleError(error));
         } finally {
             setDeletingItem(false);
         }
