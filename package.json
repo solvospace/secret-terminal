@@ -25,16 +25,16 @@
         "@secret-terminal/types": "workspace:*"
     },
     "devDependencies": {
-        "@commitlint/cli": "catalog:",
-        "@commitlint/config-conventional": "catalog:",
-        "@commitlint/types": "catalog:",
-        "@types/node": "catalog:",
-        "husky": "catalog:",
-        "lint-staged": "catalog:",
-        "oxfmt": "catalog:",
-        "oxlint": "catalog:",
-        "turbo": "catalog:",
-        "typescript": "catalog:"
+        "@commitlint/cli": "catalog:lint",
+        "@commitlint/config-conventional": "catalog:lint",
+        "@commitlint/types": "catalog:types",
+        "@types/node": "catalog:types",
+        "husky": "catalog:tooling",
+        "lint-staged": "catalog:tooling",
+        "oxfmt": "catalog:tooling",
+        "oxlint": "catalog:tooling",
+        "turbo": "catalog:default",
+        "typescript": "catalog:default"
     },
     "lint-staged": {
         "*.{js,jsx,ts,tsx,cjs,mjs,cts,mts}": [
