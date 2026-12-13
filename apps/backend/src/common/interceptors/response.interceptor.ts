@@ -4,8 +4,8 @@ import { map, Observable } from "rxjs";
 
 export interface ApiResponse<T> {
     success: boolean;
-    message: string;
-    data: T;
+    message?: string;
+    data?: T;
 }
 
 @Injectable()
@@ -19,8 +19,8 @@ export class ResponseInterceptor<T> implements NestInterceptor<T, ApiResponse<T>
 
                 return {
                     success: true,
-                    message: result.message ?? "Successful!!",
-                    data: result.data ?? result,
+                    ...(result?.message != null && { message: result.message }),
+                    ...(result?.data != null && { data: result.data }),
                 };
             }),
         );
