@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ClientCoinProperties } from "@secret-terminal/types/coin-details.types";
-import { retrieveCoinDetailsByCoinId } from "@/services/coin.service";
 import { CoinDetailsDialogCoin } from "../interfaces/coin.interface";
 import { createText } from "@/services/ai.service";
+import { retrieveCoinDetailsByCoinId } from "@/services/coin.service";
+import { ClientCoinProperties } from "@secret-terminal/types/coin-details.types";
+import { useEffect, useState } from "react";
 
 type Bindings = {
     showDialog: boolean;
@@ -70,10 +70,7 @@ export default function useCoinDetailsDialog(bindings: Bindings) {
     }
 
     async function getCoinDescription(symbol: string) {
-        const prompt = `Explain ${symbol} in 50 to 100 words. Briefly cover what it is,
-                    its main purpose, how it works, its key features, and what makes it different from other cryptocurrencies.
-                    Use simple, clear language suitable for someone who understands basic cryptocurrency concepts.
-                    Avoid unnecessary technical details, speculation, and overly promotional language.`;
+        const prompt = `Explain ${symbol} ${process.env.NEXT_PUBLIC_COIN_DETAILS_PROMPT}`;
 
         try {
             const response = await createText({ prompt });
