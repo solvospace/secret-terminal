@@ -1,7 +1,7 @@
 import { AppController } from "./app.controller.js";
 import { AppService } from "./app.service.js";
 import { Test, TestingModule } from "@nestjs/testing";
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach } from "vite-plus/test";
 
 describe("AppController", () => {
     let appController: AppController;

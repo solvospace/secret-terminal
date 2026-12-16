@@ -2,10 +2,9 @@
     "name": "frontend",
     "private": true,
     "scripts": {
-        "dev": "next dev --inspect=9229 --port=7575",
+        "dev": "next dev --inspect=9210 --port=7070",
         "build": "next build",
-        "start": "next start",
-        "lint": "eslint ."
+        "start": "next start"
     },
     "dependencies": {
         "@base-ui/react": "catalog:ui",
@@ -38,15 +37,12 @@
         "zod": "catalog:default"
     },
     "devDependencies": {
-        "@eslint/js": "catalog:lint",
         "@tailwindcss/postcss": "catalog:ui",
         "@types/react": "catalog:types",
         "@types/react-dom": "catalog:types",
         "babel-plugin-react-compiler": "catalog:tooling",
         "baseline-browser-mapping": "catalog:tooling",
-        "eslint-config-next": "catalog:lint",
         "globals": "catalog:lint",
-        "tailwindcss": "catalog:default",
-        "typescript-eslint": "catalog:lint"
+        "tailwindcss": "catalog:default"
     }
 }

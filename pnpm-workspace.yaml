@@ -18,8 +18,6 @@ catalogs:
         typescript: 6.0.3
         next: 16.5.0
         react: 19.2.7
-        vite: 8.4.0
-        vitest: 5.1.2
         zod: 4.6.7
         react-dom: 19.2.7
         ai: ^7.0.143
@@ -38,6 +36,13 @@ catalogs:
         sass: ^1.102.0
         recharts: ^3.8.0
         tailwind-merge: ^3.6.0
+        "@types/supertest": ^7.0.0
+
+    vite:
+        vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
+        vitest: 5.1.2
+        vite-plus: 1.10.0
+        "@vitest/coverage-v8": 5.1.2
 
     nestjs:
         "@nestjs/core": 12.6.3
@@ -76,28 +81,15 @@ catalogs:
         "@hcaptcha/react-hcaptcha": ^2.0.2
         hcaptcha: ^0.2.0
 
-    testing:
-        "@vitest/coverage-v8": 5.1.2
-        "@types/supertest": ^7.0.0
-
     tooling:
-        oxfmt: 0.81.0
-        oxlint: 1.96.0
-        oxlint-tsgolint: 7.0.2008
         esbuild: 0.25.0
         tsx: ^4.23.4
         babel-plugin-react-compiler: ^1.0.0
         baseline-browser-mapping: ^2.11.10
-        husky: 9.1.7
-        lint-staged: 17.6.3
-        prettier: ^3.4.2
         proxy-from-env: ^2.1.0
         source-map-support: ^0.5.21
 
     lint:
-        "@eslint/js": 9.39.1
-        eslint-config-next: 16.3.3
-        typescript-eslint: ^8.70.0
         globals: ^17.12.0
         "@commitlint/cli": 21.3.0
         "@commitlint/config-conventional": 21.3.0
@@ -118,6 +110,8 @@ overrides:
     "sharp": ^0.35.0
     "brace-expansion": 5.0.12
     "find-my-way": 9.7.0
+    vite@*: "catalog:vite"
+    vitest@*: "catalog:vite"
 
 minimumReleaseAgeExclude:
     - "@next/*"
@@ -125,3 +119,13 @@ minimumReleaseAgeExclude:
     - "next"
     - "turbo"
     - "vite"
+    - vite-plus
+    - "@voidzero-dev/*"
+    - oxlint
+    - "@oxlint/*"
+    - tsrs
+    - "@tsrs/*"
+    - oxfmt
+    - "@oxfmt/*"
+    - vitest
+    - "@vitest/*"

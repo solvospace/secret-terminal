@@ -9,14 +9,13 @@
         "start:dev": "nest start --watch",
         "start:debug": "nest start --debug=9230 --watch",
         "start:prod": "node dist/main.js",
-        "lint": "eslint .",
-        "test": "vitest run",
-        "test:watch": "vitest",
-        "test:cov": "vitest run --coverage",
-        "test:debug": "vitest --inspect-brk --no-file-parallelism",
-        "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
-        "db:migrate:dev": "node --import=tsx ./scripts/migrate-dev.ts",
-        "db:migrate:prod": "node --import=tsx ./scripts/migrate-prod.ts"
+        "test": "vp test run",
+        "test:watch": "vp test",
+        "test:cov": "vp test run --coverage",
+        "test:debug": "vp test --inspect-brk --no-file-parallelism",
+        "test:e2e": "vp test run --config ./vitest.config.e2e.ts",
+        "db:migrate:dev": "node --import=vite-plus/register ./scripts/migrate-dev.ts",
+        "db:migrate:prod": "node --import=vite-plus/register ./scripts/migrate-prod.ts"
     },
     "dependencies": {
         "@nestjs/authentication": "catalog:nestjs",
@@ -47,16 +46,14 @@
         "@nestjs/testing": "catalog:nestjs",
         "@types/node": "catalog:types",
         "@types/pg": "catalog:types",
-        "@types/supertest": "catalog:testing",
-        "@vitest/coverage-v8": "catalog:testing",
+        "@types/supertest": "catalog:default",
+        "@vitest/coverage-v8": "catalog:vite",
         "drizzle-kit": "catalog:default",
-        "oxlint": "catalog:tooling",
-        "prettier": "catalog:tooling",
         "source-map-support": "catalog:tooling",
         "supertest": "catalog:default",
-        "tsx": "catalog:tooling",
         "typescript": "catalog:default",
-        "vite": "catalog:default",
-        "vitest": "catalog:default"
+        "vite": "catalog:vite",
+        "vite-plus": "catalog:vite",
+        "vitest": "catalog:vite"
     }
 }
