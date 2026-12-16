@@ -2,7 +2,10 @@ FROM node:24.24.0-bookworm-slim
 
 RUN apt-get update \
     && apt-get upgrade -y \
-    && apt-get install -y --no-install-recommends openssl ca-certificates \
+    && apt-get install -y --no-install-recommends \
+        openssl \
+        ca-certificates \
+        git \
     && rm -rf /var/lib/apt/lists/*
 
 RUN corepack enable
