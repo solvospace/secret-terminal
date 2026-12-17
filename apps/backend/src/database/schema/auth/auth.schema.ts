@@ -18,7 +18,7 @@ export const usersTable = authSchema.table("users", {
     verified: boolean("verified").notNull().default(false),
     verificationCode: varchar("verification_code").unique(),
     verificationCodeExpiresAt: timestamp("verification_code_expires_at", { precision: 6, withTimezone: true }).default(
-        sql.raw(`now() + interval '${process.env.VERIFICATION_CODE_AGE}'`),
+        sql`now() + make_interval(mins => ${Number(process.env.VERIFICATION_CODE_AGE)})`,
     ),
 });
 
@@ -44,7 +44,7 @@ export const resetCodesTable = authSchema.table("reset_codes", {
     createdAt: timestamp("created_at", { precision: 6, withTimezone: true }).notNull().defaultNow(),
     expiresAt: timestamp("expires_at", { precision: 6, withTimezone: true })
         .notNull()
-        .default(sql.raw(`now() + interval '${process.env.RESET_CODE_AGE}'`)),
+        .default(sql`now() + make_interval(mins => ${Number(process.env.RESET_CODE_AGE)})`),
     userId: uuid("user_id")
         .notNull()
         .references(() => usersTable.id, {
